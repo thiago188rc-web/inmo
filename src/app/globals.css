@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   OBSIDIAN GOLD — Design Tokens
+   Flagship: dark ("obsidiana"). Light: espejo cálido.
+   ───────────────────────────────────────────────────────────── */
+
+@layer base {
+  /* ── LIGHT (Warm Paper) — default ────────────────────────── */
+  :root {
+    --canvas:         #FAFAF8;
+    --surface-1:      #FFFFFF;
+    --surface-2:      #FFFFFF;
+    --surface-3:      #F4F4F1;
+    --surface-4:      #ECECE8;
+
+    --border-subtle:  #ECECE8;
+    --border:         #E2E2DC;
+    --border-strong:  #CFCFC8;
+
+    --text-1:         #0E0E0C;
+    --text-2:         #5A5A56;
+    --text-3:         #8C8C86;
+    --text-4:         #BDBDB6;
+
+    --gold:           #B8862F;
+    --gold-hover:     #A6792A;
+    --gold-active:    #946C25;
+    --gold-soft:      rgba(184, 134, 47, 0.10);
+    --gold-line:      rgba(184, 134, 47, 0.20);
+    --gold-glow:      rgba(184, 134, 47, 0.22);
+    --on-gold:        #FFFFFF;
+
+    --success:        #1F9D6B;  --success-soft: rgba(31, 157, 107, 0.10);
+    --warning:        #C98A1E;  --warning-soft: rgba(201, 138, 30, 0.10);
+    --danger:         #D14A43;  --danger-soft:  rgba(209, 74, 67, 0.10);
+    --info:           #3B7FD6;  --info-soft:    rgba(59, 127, 214, 0.10);
+    --violet:         #6E5DD6;  --violet-soft:  rgba(110, 93, 214, 0.10);
+
+    --hairline-top:   inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+    --shadow-sm:  0 1px 2px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.07);
+    --shadow-md:  0 4px 12px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.07);
+    --shadow-lg:  0 8px 24px rgba(0,0,0,0.10), 0 0 0 1px rgba(0,0,0,0.07);
+    --shadow-xl:  0 20px 48px rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.08);
+    --glow-gold:  0 0 0 1px rgba(184,134,47,0.25), 0 8px 28px -8px rgba(184,134,47,0.22);
+
+    /* ── Backward compat aliases ── */
+    --bg-base:         var(--canvas);
+    --bg-elevated:     var(--surface-1);
+    --bg-inset:        var(--surface-3);
+    --bg-inset-hover:  var(--surface-4);
+    --text-primary:    var(--text-1);
+    --text-secondary:  var(--text-2);
+    --text-tertiary:   var(--text-3);
+    --text-disabled:   var(--text-4);
+    --indigo:          #4F46E5;
+    --indigo-surface:  rgba(79, 70, 229, 0.10);
+
+    /* ── shadcn/Radix vars (keep for component compat) ── */
+    --background:            0 0% 100%;
+    --foreground:            224 71.4% 4.1%;
+    --card:                  0 0% 100%;
+    --card-foreground:       224 71.4% 4.1%;
+    --popover:               0 0% 100%;
+    --popover-foreground:    224 71.4% 4.1%;
+    --primary:               220.9 39.3% 11%;
+    --primary-foreground:    210 20% 98%;
+    --secondary:             220 14.3% 95.9%;
+    --secondary-foreground:  220.9 39.3% 11%;
+    --muted:                 220 14.3% 95.9%;
+    --muted-foreground:      220 8.9% 46.1%;
+    --accent:                220 14.3% 95.9%;
+    --accent-foreground:     220.9 39.3% 11%;
+    --destructive:           0 84.2% 60.2%;
+    --destructive-foreground:210 20% 98%;
+    /* NOTE: --border intentionally NOT redefined here — Obsidian's hex --border
+       (above) is the single source of truth, consumed directly as var(--border). */
+    --input:                 220 13% 91%;
+    --ring:                  224 71.4% 4.1%;
+    --radius:                0.5rem;
+    --sidebar-background:    0 0% 98%;
+    --sidebar-foreground:    240 5.3% 26.1%;
+    --sidebar-primary:       240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent:        240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border:        220 13% 91%;
+    --sidebar-ring:          217.2 91.2% 59.8%;
+  }
+
+  /* ── DARK (Obsidian) — flagship ─────────────────────────── */
+  .dark {
+    --canvas:         #0A0A0B;
+    --surface-1:      #101012;
+    --surface-2:      #161618;
+    --surface-3:      #1C1C1F;
+    --surface-4:      #232327;
+
+    --border-subtle:  #1E1E22;
+    --border:         #2A2A2F;
+    --border-strong:  #3A3A41;
+
+    --text-1:         #F5F5F4;
+    --text-2:         #A8A8A6;
+    --text-3:         #6E6E6C;
+    --text-4:         #4A4A48;
+
+    --gold:           #E5B567;
+    --gold-hover:     #EFC480;
+    --gold-active:    #D9A441;
+    --gold-soft:      rgba(229, 181, 103, 0.12);
+    --gold-line:      rgba(229, 181, 103, 0.28);
+    --gold-glow:      rgba(229, 181, 103, 0.35);
+    --on-gold:        #0A0A0B;
+
+    --success:        #4ED7A0;  --success-soft: rgba(78, 215, 160, 0.12);
+    --warning:        #F1B24A;  --warning-soft: rgba(241, 178, 74, 0.12);
+    --danger:         #F2675F;  --danger-soft:  rgba(242, 103, 95, 0.12);
+    --info:           #5B9DF5;  --info-soft:    rgba(91, 157, 245, 0.12);
+    --violet:         #9B8AF2;  --violet-soft:  rgba(155, 138, 242, 0.12);
+
+    --hairline-top:   inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+    --shadow-sm:  0 1px 3px rgba(0,0,0,0.50);
+    --shadow-md:  0 12px 32px -8px rgba(0,0,0,0.65), 0 0 0 1px #2A2A2F;
+    --shadow-lg:  0 32px 80px -24px rgba(0,0,0,0.80), 0 0 0 1px #2A2A2F;
+    --shadow-xl:  0 40px 100px -32px rgba(0,0,0,0.90), 0 0 0 1px #2A2A2F;
+    --glow-gold:  0 0 0 1px rgba(229,181,103,0.25), 0 8px 28px -8px rgba(229,181,103,0.35);
+
+    /* ── Backward compat aliases (dark) ── */
+    --bg-base:         var(--canvas);
+    --bg-elevated:     var(--surface-2);
+    --bg-inset:        var(--surface-3);
+    --bg-inset-hover:  var(--surface-4);
+    --text-primary:    var(--text-1);
+    --text-secondary:  var(--text-2);
+    --text-tertiary:   var(--text-3);
+    --text-disabled:   var(--text-4);
+    --indigo:          #7B74F5;
+    --indigo-surface:  rgba(123, 116, 245, 0.12);
+
+    /* ── shadcn dark overrides ── */
+    --background:           220 10% 5%;
+    --foreground:           210 10% 96%;
+    --card:                 220 10% 8%;
+    --card-foreground:      210 10% 96%;
+    --popover:              220 10% 8%;
+    --popover-foreground:   210 10% 96%;
+    --primary:              45 70% 64%;
+    --primary-foreground:   220 10% 5%;
+    --secondary:            220 8% 14%;
+    --secondary-foreground: 210 10% 80%;
+    --muted:                220 8% 14%;
+    --muted-foreground:     220 5% 46%;
+    --accent:               220 8% 14%;
+    --accent-foreground:    210 10% 96%;
+    --destructive:          4 80% 62%;
+    --destructive-foreground: 210 10% 96%;
+    /* --border stays as Obsidian hex (#2A2A2F) — see note in :root */
+    --input:                220 8% 18%;
+    --ring:                 45 70% 64%;
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--text-1);
+    font-feature-settings: "rlig" 1, "calt" 1, "tnum" 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Global focus ring */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--gold);
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  /* Tabular numeric data — apply to all numbers in tables/metrics */
+  .tabular-nums     { font-variant-numeric: tabular-nums; }
+  .mono-data        {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* Hairline top on elevated surfaces */
+  .hairline-top     { box-shadow: var(--hairline-top); }
+
+  /* Gold glow for CTA */
+  .glow-gold        { box-shadow: var(--glow-gold); }
+}
+
+/* ── Skeleton shimmer ─────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-3) 0%,
+    var(--surface-4) 50%,
+    var(--surface-3) 100%
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+/* ── Status dot pulse ─────────────────────────────────────── */
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+.dot-pulse { animation: status-pulse 2s ease-in-out infinite; }
+
+/* ── Count-up number shimmer on load ─────────────────────── */
+@keyframes count-glow {
+  0%   { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.count-in {
+  animation: count-glow 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Transition preset ────────────────────────────────────── */
+.transition-doup {
+  transition-property: box-shadow, transform, background-color, border-color, color, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}

@@ -1,0 +1,230 @@
+import type { ChartDataPoint, ActivityItem, FollowUp, AgendaItem, User } from "@/types";
+
+export const currentUser: User = {
+  name: "Andrés",
+  email: "andres@grupovida.com.ar",
+  role: "Gerente Comercial",
+  agency: "Grupo Vida Propiedades",
+};
+
+export function getGreeting(hour: number): string {
+  if (hour < 12) return "Buenos días";
+  if (hour < 18) return "Buenas tardes";
+  return "Buenas noches";
+}
+
+export const stats = [
+  {
+    id: "leads",
+    title: "Leads nuevos",
+    value: 24,
+    change: 12,
+    changeLabel: "vs. semana pasada",
+    icon: "Users",
+    color: "violet" as const,
+    spark: [8, 10, 9, 12, 11, 14, 13, 16, 15, 18, 20, 24],
+  },
+  {
+    id: "operations",
+    title: "Operaciones activas",
+    value: 11,
+    change: 2,
+    changeLabel: "vs. mes pasado",
+    icon: "Briefcase",
+    color: "info" as const,
+    spark: [7, 8, 8, 9, 8, 10, 9, 10, 11, 10, 11, 11],
+  },
+  {
+    id: "visits",
+    title: "Visitas de hoy",
+    value: 3,
+    change: 0,
+    changeLabel: "programadas",
+    icon: "CalendarCheck",
+    color: "gold" as const,
+    spark: [4, 3, 5, 4, 3, 4, 3, 5, 4, 3, 4, 3],
+  },
+  {
+    id: "followups",
+    title: "Seguimientos pendientes",
+    value: 8,
+    change: -3,
+    changeLabel: "vs. ayer",
+    icon: "Bell",
+    color: "warning" as const,
+    spark: [14, 13, 12, 13, 11, 12, 10, 11, 10, 9, 9, 8],
+  },
+  {
+    id: "properties",
+    title: "Propiedades disponibles",
+    value: 47,
+    change: 5,
+    changeLabel: "nuevas esta semana",
+    icon: "Building2",
+    color: "success" as const,
+    spark: [38, 40, 39, 42, 41, 43, 42, 44, 45, 44, 46, 47],
+  },
+  {
+    id: "billing",
+    title: "Facturación mensual",
+    value: "$2.840.000",
+    change: 18,
+    changeLabel: "vs. mes anterior",
+    icon: "TrendingUp",
+    color: "gold" as const,
+    spark: [16, 18, 17, 20, 19, 22, 21, 24, 23, 26, 25, 28],
+  },
+];
+
+export const chartData: ChartDataPoint[] = [
+  { date: "29 may", consultas: 9 },
+  { date: "30 may", consultas: 11 },
+  { date: "31 may", consultas: 8 },
+  { date: "01 jun", consultas: 14 },
+  { date: "02 jun", consultas: 10 },
+  { date: "03 jun", consultas: 13 },
+  { date: "04 jun", consultas: 12 },
+  { date: "05 jun", consultas: 15 },
+  { date: "06 jun", consultas: 11 },
+  { date: "07 jun", consultas: 17 },
+  { date: "08 jun", consultas: 14 },
+  { date: "09 jun", consultas: 16 },
+  { date: "10 jun", consultas: 12 },
+  { date: "11 jun", consultas: 19 },
+  { date: "12 jun", consultas: 15 },
+  { date: "13 jun", consultas: 18 },
+  { date: "14 jun", consultas: 20 },
+  { date: "15 jun", consultas: 17 },
+  { date: "16 jun", consultas: 22 },
+  { date: "17 jun", consultas: 19 },
+  { date: "18 jun", consultas: 21 },
+  { date: "19 jun", consultas: 16 },
+  { date: "20 jun", consultas: 24 },
+  { date: "21 jun", consultas: 20 },
+  { date: "22 jun", consultas: 23 },
+  { date: "23 jun", consultas: 25 },
+  { date: "24 jun", consultas: 22 },
+  { date: "25 jun", consultas: 27 },
+  { date: "26 jun", consultas: 24 },
+  { date: "27 jun", consultas: 28 },
+];
+
+export const recentActivity: ActivityItem[] = [
+  {
+    id: "1",
+    type: "lead",
+    title: "Nuevo lead registrado",
+    description: "Martina Suárez buscó departamento en Palermo · 2 amb.",
+    time: "Hace 12 min",
+  },
+  {
+    id: "2",
+    type: "visit",
+    title: "Visita confirmada",
+    description: "Carlos Ruiz confirmó visita a Av. Santa Fe 3241, Piso 4",
+    time: "Hace 38 min",
+  },
+  {
+    id: "3",
+    type: "property",
+    title: "Propiedad reservada",
+    description: "PH en Belgrano · USD 185.000 — Reserva de $500.000 recibida",
+    time: "Hace 1 h",
+  },
+  {
+    id: "4",
+    type: "operation",
+    title: "Operación cerrada",
+    description: "Venta departamento Recoleta · USD 142.000 — Comisión: $568.000",
+    time: "Hace 3 h",
+  },
+  {
+    id: "5",
+    type: "lead",
+    title: "Nuevo lead registrado",
+    description: "Diego Montero buscó local comercial en Caballito · 80 m²",
+    time: "Hace 4 h",
+  },
+  {
+    id: "6",
+    type: "visit",
+    title: "Visita realizada",
+    description: "Lucía Fernández visitó casa en Núñez · 4 amb. USD 320.000",
+    time: "Ayer, 17:30",
+  },
+];
+
+export const followUps: FollowUp[] = [
+  {
+    id: "1",
+    clientName: "Gabriel Torres",
+    phone: "1154321098",
+    lastContact: "hace 8 días",
+    daysSince: 8,
+    status: "interesado",
+    interest: "Dpto. 2 amb. Palermo · hasta USD 90.000",
+  },
+  {
+    id: "2",
+    clientName: "Valeria Gómez",
+    phone: "1167894321",
+    lastContact: "hace 6 días",
+    daysSince: 6,
+    status: "en_negociacion",
+    interest: "Casa Belgrano · USD 280.000",
+  },
+  {
+    id: "3",
+    clientName: "Hernán Vidal",
+    phone: "1143218765",
+    lastContact: "hace 5 días",
+    daysSince: 5,
+    status: "contactado",
+    interest: "Local Caballito · 60-80 m²",
+  },
+  {
+    id: "4",
+    clientName: "Sofía Ramos",
+    phone: "1198765432",
+    lastContact: "hace 4 días",
+    daysSince: 4,
+    status: "interesado",
+    interest: "PH Recoleta · USD 180.000",
+  },
+  {
+    id: "5",
+    clientName: "Nicolás Ferreyra",
+    phone: "1112345678",
+    lastContact: "hace 3 días",
+    daysSince: 3,
+    status: "nuevo",
+    interest: "Dpto. 3 amb. Núñez · hasta USD 130.000",
+  },
+];
+
+export const agendaItems: AgendaItem[] = [
+  {
+    id: "1",
+    time: "10:00",
+    clientName: "Carlos Ruiz",
+    property: "Av. Santa Fe 3241, Piso 4",
+    address: "Palermo, CABA",
+    status: "confirmada",
+  },
+  {
+    id: "2",
+    time: "12:30",
+    clientName: "Mariana López",
+    property: "Thames 874, PH",
+    address: "Villa Crespo, CABA",
+    status: "pendiente",
+  },
+  {
+    id: "3",
+    time: "16:00",
+    clientName: "Roberto Acuña",
+    property: "Av. Cabildo 1520, 3°B",
+    address: "Belgrano, CABA",
+    status: "confirmada",
+  },
+];
